@@ -1,0 +1,21 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / Workspace locale
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+*.sqlite3
+*.db
+
+# Build / Temporary
+dist/
+build/
+*.log
