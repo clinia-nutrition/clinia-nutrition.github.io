@@ -39,19 +39,6 @@
             transform: scale(1.06);
             will-change: transform;
         }
-        .scroll-over-track {
-            position: absolute;
-            inset-x: 0;
-            bottom: 0;
-            will-change: transform;
-            pointer-events: none;
-        }
-        .scroll-over-box {
-            background: rgba(20, 28, 36, 0.72);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-        }
     </style>
 </head>
 <body class="bg-[#FBFBF9] text-[#29323D] antialiased selection:bg-[#0F766E] selection:text-white">
@@ -137,21 +124,21 @@
                 </div>
             </div>
 
-            <!-- Immagine 1: Colonna singola larga con testo che scorre sopra l'immagine -->
+            <!-- Immagine 1: Colonna singola larga con testo integrato che scorre con la pagina -->
             <div class="max-w-6xl mx-auto mb-14">
-                <div class="scroll-over-card relative rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl shadow-slate-900/10 bg-[#1a222b] h-[340px] sm:h-[460px] lg:h-[540px]">
+                <div class="parallax-photo-wrap relative rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl shadow-slate-900/10 bg-[#1a222b]">
                     <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3.jpeg"
                          alt="Studio Clinia Nutrition luminoso con scrivania in rovere e dashboard clinica"
-                         class="dynamic-media-img w-full h-full object-cover object-center">
-                    <div class="scroll-over-track px-5 sm:px-10 lg:px-12">
-                        <div class="scroll-over-box max-w-2xl rounded-2xl p-5 sm:p-7 text-white shadow-2xl">
-                            <span class="inline-block px-3 py-0.5 rounded-full bg-teal-500/25 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                         class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/90 via-[#1a222b]/35 to-transparent flex items-end">
+                        <div class="p-6 sm:p-10 lg:p-12 max-w-2xl text-white">
+                            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-3">
                                 Workspace Ambulatoriale
                             </span>
-                            <h2 class="font-display text-xl sm:text-3xl font-bold leading-tight mb-1.5">
+                            <h2 class="font-display text-2xl sm:text-4xl font-bold leading-tight mb-2">
                                 Un ambiente clinico pensato per chiarezza e rigore
                             </h2>
-                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
                                 Esami ematochimici, composizione corporea e protocolli terapeutici organizzati in un'unica vista pulita e immediata.
                             </p>
                         </div>
@@ -366,22 +353,22 @@
                 </div>
             </div>
 
-            <!-- Immagini 2 & 3: Colonna singola larga con testo che scorre sopra l'immagine -->
+            <!-- Immagini 2 & 3: Colonna singola larga con testo integrato che scorre con la pagina -->
             <div class="space-y-12">
                 <!-- Immagine 2 -->
-                <div class="scroll-over-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b] h-[340px] sm:h-[460px] lg:h-[540px]">
+                <div class="parallax-photo-wrap relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b]">
                     <img src="Gemini_Generated_Image_aeyfd3aeyfd3aeyf.jpeg"
                          alt="Nutrizione clinica e longevità su tavolo in travertino"
-                         class="dynamic-media-img w-full h-full object-cover object-center">
-                    <div class="scroll-over-track px-5 sm:px-10 lg:px-12">
-                        <div class="scroll-over-box max-w-2xl rounded-2xl p-5 sm:p-7 text-white shadow-2xl">
-                            <span class="inline-block px-3 py-0.5 rounded-full bg-teal-500/25 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                         class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/90 via-[#1a222b]/40 to-transparent flex items-end">
+                        <div class="p-6 sm:p-10 lg:p-12 max-w-2xl text-white">
+                            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-3">
                                 Nutrizione &amp; Longevità
                             </span>
-                            <h3 class="font-display text-xl sm:text-3xl font-bold leading-tight mb-1.5">
+                            <h3 class="font-display text-2xl sm:text-4xl font-bold leading-tight mb-2">
                                 Dalle analisi metaboliche alle scelte quotidiane
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
                                 Trasforma i biomarcatori del paziente in indicazioni nutrizionali concrete, equilibrate e sostenibili nel tempo.
                             </p>
                         </div>
@@ -389,19 +376,19 @@
                 </div>
 
                 <!-- Immagine 3 -->
-                <div class="scroll-over-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b] h-[340px] sm:h-[460px] lg:h-[540px]">
+                <div class="parallax-photo-wrap relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b]">
                     <img src="morning-wellness.jpg"
                          alt="Routine mattutina di idratazione, frutti di bosco e tisana su tavolo in rovere"
-                         class="dynamic-media-img w-full h-full object-cover object-center">
-                    <div class="scroll-over-track px-5 sm:px-10 lg:px-12">
-                        <div class="scroll-over-box max-w-2xl rounded-2xl p-5 sm:p-7 text-white shadow-2xl">
-                            <span class="inline-block px-3 py-0.5 rounded-full bg-teal-500/25 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                         class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/90 via-[#1a222b]/35 to-transparent flex items-end">
+                        <div class="p-6 sm:p-10 lg:p-12 max-w-2xl text-white">
+                            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-3">
                                 Chrononutrition &amp; Prevenzione
                             </span>
-                            <h3 class="font-display text-xl sm:text-3xl font-bold leading-tight mb-1.5">
+                            <h3 class="font-display text-2xl sm:text-4xl font-bold leading-tight mb-2">
                                 Abitudini misurabili, aderenza duratura
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
                                 Protocolli calibrati sui ritmi circadiani, sul carico glicemico e sulle reali esigenze fisiologiche di ogni paziente.
                             </p>
                         </div>
@@ -456,22 +443,22 @@
                 </div>
             </div>
 
-            <!-- Immagini 4 & 5: Colonna singola larga con testo che scorre sopra l'immagine -->
+            <!-- Immagini 4 & 5: Colonna singola larga con testo integrato che scorre con la pagina -->
             <div class="space-y-12">
                 <!-- Immagine 4 -->
-                <div class="scroll-over-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b] h-[340px] sm:h-[460px] lg:h-[540px]">
+                <div class="parallax-photo-wrap relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b]">
                     <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3 (1).jpeg"
                          alt="Specialista della nutrizione e longevità in studio"
-                         class="dynamic-media-img w-full h-full object-cover object-top">
-                    <div class="scroll-over-track px-5 sm:px-10 lg:px-12">
-                        <div class="scroll-over-box max-w-2xl rounded-2xl p-5 sm:p-7 text-white shadow-2xl">
-                            <span class="inline-block px-3 py-0.5 rounded-full bg-teal-500/25 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                         class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-top">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/90 via-[#1a222b]/40 to-transparent flex items-end">
+                        <div class="p-6 sm:p-10 lg:p-12 max-w-2xl text-white">
+                            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-3">
                                 Supervisione del Professionista
                             </span>
-                            <h3 class="font-display text-xl sm:text-3xl font-bold leading-tight mb-1.5">
+                            <h3 class="font-display text-2xl sm:text-4xl font-bold leading-tight mb-2">
                                 Il ragionamento clinico resta sempre al centro
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
                                 Ogni sintesi e proposta operativa nasce per supportare il medico o il biologo nutrizionista, mai per sostituirne la valutazione.
                             </p>
                         </div>
@@ -479,19 +466,19 @@
                 </div>
 
                 <!-- Immagine 5 -->
-                <div class="scroll-over-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b] h-[340px] sm:h-[460px] lg:h-[540px]">
+                <div class="parallax-photo-wrap relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b]">
                     <img src="longevity-walk.jpg"
                          alt="Movimento all'aria aperta e longevità nella luce del mattino"
-                         class="dynamic-media-img w-full h-full object-cover object-center">
-                    <div class="scroll-over-track px-5 sm:px-10 lg:px-12">
-                        <div class="scroll-over-box max-w-2xl rounded-2xl p-5 sm:p-7 text-white shadow-2xl">
-                            <span class="inline-block px-3 py-0.5 rounded-full bg-teal-500/25 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                         class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/90 via-[#1a222b]/35 to-transparent flex items-end">
+                        <div class="p-6 sm:p-10 lg:p-12 max-w-2xl text-white">
+                            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/40 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-3">
                                 Follow-up Longitudinale
                             </span>
-                            <h3 class="font-display text-xl sm:text-3xl font-bold leading-tight mb-1.5">
+                            <h3 class="font-display text-2xl sm:text-4xl font-bold leading-tight mb-2">
                                 Vitalità e prevenzione accompagnate nel tempo
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
                                 Monitora l'evoluzione clinica di visita in visita per consolidare i risultati metabolici e funzionali del paziente.
                             </p>
                         </div>
@@ -747,47 +734,31 @@
             }
         }
 
-        // Il testo scorre sopra l'immagine man mano che l'utente scrolla la card
-        const scrollOverCards = document.querySelectorAll('.scroll-over-card');
+        // Parallasse leggero sulle immagini mentre il testo scorre normalmente con la pagina
+        const photoWraps = document.querySelectorAll('.parallax-photo-wrap');
         let ticking = false;
 
-        function updateScrollOverText() {
+        function updatePhotoParallax() {
             const vh = window.innerHeight || 800;
-
-            scrollOverCards.forEach(card => {
-                const track = card.querySelector('.scroll-over-track');
-                const img = card.querySelector('.dynamic-media-img');
-                if (!track) return;
-
-                const cardHeight = card.offsetHeight;
-                const trackHeight = track.offsetHeight;
-                const rect = card.getBoundingClientRect();
-
-                // progress 0 quando la card entra dal basso, 1 quando esce in alto
-                const progress = Math.min(Math.max((vh - rect.top) / (vh + cardHeight), 0), 1);
-
-                // Spostamento verticale del testo sopra l'immagine (da vicino al fondo fino a quasi in cima)
-                const travelDistance = Math.max(cardHeight - trackHeight - 40, 60);
-                const translateY = -(progress * travelDistance) + 12;
-                track.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
-
-                if (img) {
-                    const imgShift = (progress - 0.5) * -24;
-                    img.style.transform = `translate3d(0, ${imgShift.toFixed(1)}px, 0) scale(1.08)`;
-                }
+            photoWraps.forEach(wrap => {
+                const img = wrap.querySelector('.dynamic-media-img');
+                if (!img) return;
+                const rect = wrap.getBoundingClientRect();
+                const progress = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
+                const offsetY = (progress - 0.5) * -22;
+                img.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.06)`;
             });
-
             ticking = false;
         }
 
         window.addEventListener('scroll', () => {
             if (!ticking) {
-                window.requestAnimationFrame(updateScrollOverText);
+                window.requestAnimationFrame(updatePhotoParallax);
                 ticking = true;
             }
         }, { passive: true });
-        window.addEventListener('resize', updateScrollOverText, { passive: true });
-        updateScrollOverText();
+        window.addEventListener('resize', updatePhotoParallax, { passive: true });
+        updatePhotoParallax();
 
         const betaForm = document.getElementById('betaForm');
         const betaConfirmation = document.getElementById('betaConfirmation');
