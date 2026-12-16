@@ -603,4 +603,153 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" class="w-full py-3.5 px-6 bg-[#0F766E] hover:bg-[#
+                        <button type="submit" class="w-full py-3.5 px-6 bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-base rounded-xl shadow-md shadow-teal-900/10 transition-all duration-200">
+                            Prenota il tuo invito alla Beta
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Immediate Confirmation State -->
+                <div id="betaConfirmation" class="hidden mt-6 p-6 rounded-xl bg-[#F0FDFA] border border-teal-200 text-center space-y-4">
+                    <div class="w-12 h-12 rounded-full bg-[#0F766E] text-white flex items-center justify-center mx-auto text-xl font-bold">
+                        ✓
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-[#29323D]">Richiesta preparata con successo</h3>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Grazie <span id="confirmName" class="font-semibold text-[#29323D]"></span>. Clicca sul pulsante qui sotto per inviare subito la tua candidatura precompilata al nostro team clinico.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                        <a id="mailtoAction" href="mailto:clinianutrition@gmail.com" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-sm transition-all">
+                            Invia ora a clinia.nutrition@gmail.com
+                        </a>
+                        <button type="button" onclick="resetBetaForm()" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-[#29323D] text-xs font-semibold transition-all">
+                            Modifica dati
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 text-center text-xs text-slate-500">
+                    Preferisci scriverci direttamente? Contattaci all'indirizzo ufficiale:
+                    <a href="mailto:clinianutrition@gmail.com" class="text-[#0F766E] font-semibold hover:underline ml-1">
+                        clinia.nutrition@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200/80 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25 10C25 7.79086 26.7909 6 29 6H35C37.2091 6 39 7.79086 39 10V25H54C56.2091 25 58 26.7909 58 29V35C58 37.2091 56.2091 39 54 39H39V54C39 56.2091 37.2091 58 35 58H29C26.7909 58 25 56.2091 25 54V39H10C7.79086 39 6 37.2091 6 35V29C6 26.7909 7.79086 25 10 25H25V10Z" stroke="#29323D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M25 25H10C7.79086 25 6 26.7909 6 29V35C6 37.2091 7.79086 39 10 39H25M25 25V10C25 7.79086 26.7909 6 29 6H35C37.2091 6 39 7.79086 39 10V20" stroke="#0F766E" stroke-width="3.4" stroke-linecap="round"/>
+                        <path d="M27 46C27 33 34 23 46 20C45 32 38 40 27 42" fill="#F0FDFA" stroke="#0F766E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M26 52C26.5 43 32 34 40 27" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                    <span class="font-display text-xl font-bold tracking-tight text-[#29323D]">
+                        Clinia <span class="text-[#0F766E]">Nutrition</span>
+                    </span>
+                </div>
+
+                <div class="text-sm text-slate-600">
+                    Contatto diretto &amp; Partnership:
+                    <a href="mailto:clinia.nutrition@gmail.com" class="font-semibold text-[#0F766E] hover:underline ml-1">
+                        clinia.nutrition@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 leading-relaxed">
+                <p class="max-w-3xl">
+                    <strong>Nota Clinica:</strong> Clinia Nutrition è una piattaforma digitale di supporto decisionale e organizzazione clinica destinata esclusivamente a medici, biologi nutrizionisti e dietisti abilitati. Non fornisce diagnosi mediche autonome e non sostituisce il giudizio professionale del sanitario.
+                </p>
+                <p class="shrink-0 font-medium text-slate-600">
+                    © 2026 Clinia Nutrition. Tutti i diritti riservati.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        function switchWorkspaceTab(tabName) {
+            document.querySelectorAll('.workspace-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.workspace-tab').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-[#0F766E]', 'font-semibold', 'shadow-2xs');
+                btn.classList.add('text-slate-600', 'font-medium');
+            });
+
+            const targetPanel = document.getElementById('panel-' + tabName);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+
+            const activeTab = document.getElementById('tab-' + tabName);
+            if (activeTab) {
+                activeTab.classList.remove('text-slate-600', 'font-medium');
+                activeTab.classList.add('bg-white', 'text-[#0F766E]', 'font-semibold', 'shadow-2xs');
+            }
+        }
+
+        let isValidated = false;
+        function toggleValidation() {
+            isValidated = !isValidated;
+            const btn = document.getElementById('validateBtn');
+            const icon = document.getElementById('validateIcon');
+            const text = document.getElementById('validateText');
+
+            if (isValidated) {
+                btn.classList.remove('bg-white', 'text-[#0F766E]', 'border-teal-300', 'hover:bg-teal-50');
+                btn.classList.add('bg-[#0F766E]', 'text-white', 'border-[#0F766E]');
+                icon.textContent = '✓';
+                text.textContent = 'Protocollo Validato dal Professionista';
+            } else {
+                btn.classList.remove('bg-[#0F766E]', 'text-white', 'border-[#0F766E]');
+                btn.classList.add('bg-white', 'text-[#0F766E]', 'border-teal-300', 'hover:bg-teal-50');
+                icon.textContent = '○';
+                text.textContent = 'Valida Protocollo Clinico';
+            }
+        }
+
+        const betaForm = document.getElementById('betaForm');
+        const betaConfirmation = document.getElementById('betaConfirmation');
+
+        if (betaForm) {
+            betaForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const fullName = document.getElementById('fullName').value.trim();
+                const role = document.getElementById('role').value;
+                const email = document.getElementById('email').value.trim();
+                const focusArea = document.getElementById('focusArea').value;
+
+                const subject = encodeURIComponent(`Richiesta Accesso Beta - Clinia Nutrition (${fullName})`);
+                const body = encodeURIComponent(
+                    `Buongiorno team Clinia Nutrition,\n\n` +
+                    `Desidero richiedere l'accesso alla beta privata del workspace clinico.\n\n` +
+                    `• Nome e Cognome: ${fullName}\n` +
+                    `• Qualifica Professionale: ${role}\n` +
+                    `• Email Professionale: ${email
