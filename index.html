@@ -35,23 +35,18 @@
         }
     </script>
     <style>
-        .dynamic-media-img {
-            transform: scale(1.08);
-            transition: transform 0.2s ease-out;
+        .dynamic-card {
             will-change: transform;
+            transition: transform 0.14s linear, box-shadow 0.3s ease;
+        }
+        .dynamic-media-img {
+            transform: scale(1.14);
+            will-change: transform;
+            transition: transform 0.14s linear;
         }
         .dynamic-caption {
-            transition: transform 0.2s ease-out;
             will-change: transform;
-        }
-        .reveal-block {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-block.is-visible {
-            opacity: 1;
-            transform: translateY(0);
+            transition: transform 0.14s linear;
         }
     </style>
 </head>
@@ -139,7 +134,7 @@
             </div>
 
             <!-- Immagine 1: Colonna singola larga DINAMICA con testo scorrevole -->
-            <div class="max-w-6xl mx-auto mb-14 reveal-block">
+            <div class="max-w-6xl mx-auto mb-14">
                 <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl shadow-slate-900/10 bg-[#1a222b]">
                     <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3.jpeg"
                          alt="Studio Clinia Nutrition luminoso con scrivania in rovere e dashboard clinica"
@@ -370,7 +365,7 @@
             <!-- Immagini 2 & 3: Entrambe in colonna singola larga e DINAMICHE -->
             <div class="space-y-12">
                 <!-- Immagine 2 -->
-                <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b] reveal-block">
+                <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b]">
                     <img src="Gemini_Generated_Image_aeyfd3aeyfd3aeyf.jpeg"
                          alt="Nutrizione clinica e longevità su tavolo in travertino"
                          class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-center">
@@ -390,7 +385,7 @@
                 </div>
 
                 <!-- Immagine 3 -->
-                <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b] reveal-block">
+                <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b]">
                     <img src="morning-wellness.jpg"
                          alt="Routine mattutina di idratazione, frutti di bosco e tisana su tavolo in rovere"
                          class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-center">
@@ -460,7 +455,7 @@
             <!-- Immagini 4 & 5: Entrambe in colonna singola larga e DINAMICHE -->
             <div class="space-y-12">
                 <!-- Immagine 4 -->
-                <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b] reveal-block">
+                <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b]">
                     <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3 (1).jpeg"
                          alt="Specialista della nutrizione e longevità in studio"
                          class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-top">
@@ -480,7 +475,7 @@
                 </div>
 
                 <!-- Immagine 5 -->
-                <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b] reveal-block">
+                <div class="dynamic-card relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-[#1a222b]">
                     <img src="longevity-walk.jpg"
                          alt="Movimento all'aria aperta e longevità nella luce del mattino"
                          class="dynamic-media-img w-full h-[320px] sm:h-[450px] lg:h-[540px] object-cover object-center">
@@ -748,37 +743,48 @@
             }
         }
 
-        // Comparsa fluida allo scroll + parallasse su tutte le 5 immagini e sui testi sovrapposti
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.reveal-block').forEach(el => revealObserver.observe(el));
-
+        // Movimento continuo allo scroll su tutte e 5 le card, sulle foto e sui testi sovrapposti
         const dynamicCards = document.querySelectorAll('.dynamic-card');
+        let ticking = false;
+
         function updateDynamicScroll() {
             const vh = window.innerHeight || 800;
-            dynamicCards.forEach(card => {
+            dynamicCards.forEach((card, index) => {
                 const rect = card.getBoundingClientRect();
                 const progress = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
-                const img = card.querySelector('.dynamic-media-img');
-                const caption = card.querySelector('.dynamic-caption');
+                const centered = progress - 0.5; // da -0.5 a +0.5
+                const dir = index % 2 === 0 ? 1 : -1;
 
+                // Movimento del riquadro card
+                const cardY = centered * -22;
+                card.style.transform = `translateY(${cardY.toFixed(1)}px)`;
+
+                // Movimento interno + zoom della foto
+                const img = card.querySelector('.dynamic-media-img');
                 if (img) {
-                    const imgY = (progress - 0.5) * -32;
-                    img.style.transform = `scale(1.1) translateY(${imgY}px)`;
+                    const imgY = centered * -44;
+                    const imgX = centered * 18 * dir;
+                    const scale = 1.12 + Math.abs(centered) * 0.08;
+                    img.style.transform = `translate3d(${imgX.toFixed(1)}px, ${imgY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
                 }
+
+                // Movimento del testo sovrapposto
+                const caption = card.querySelector('.dynamic-caption');
                 if (caption) {
-                    const captionY = (0.5 - progress) * 28;
-                    caption.style.transform = `translateY(${captionY}px)`;
+                    const captionY = centered * -36;
+                    caption.style.transform = `translate3d(0, ${captionY.toFixed(1)}px, 0)`;
                 }
             });
+            ticking = false;
         }
-        window.addEventListener('scroll', updateDynamicScroll, { passive: true });
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateDynamicScroll);
+                ticking = true;
+            }
+        }, { passive: true });
+        window.addEventListener('resize', updateDynamicScroll, { passive: true });
         updateDynamicScroll();
 
         const betaForm = document.getElementById('betaForm');
