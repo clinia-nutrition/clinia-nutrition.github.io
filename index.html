@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -35,15 +35,9 @@
             background-color: #FBFBF9;
             color: #29323D;
         }
-        .glass-pill {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
         .tab-active {
             background-color: #0F766E;
             color: #FFFFFF;
-            box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
         }
         .tab-inactive {
             background-color: #F1F5F9;
@@ -53,24 +47,15 @@
             background-color: #E2E8F0;
             color: #29323D;
         }
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
     </style>
 </head>
 <body class="antialiased selection:bg-teal-100 selection:text-teal-900">
 
     <!-- Navbar -->
-    <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-[#FBFBF9]/85 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-[#FBFBF9]/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group">
-                <svg class="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M19 6H29V19H42V29H29V42H19V29H6V19H19V6Z" stroke="#29323D" stroke-width="2.6" stroke-linejoin="round"/>
                     <path d="M24 38C24 27 29 19 37 14C34 23 28 29 20 31" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M16 25C16 18 21 13 28 13C28 20 23 25 16 25Z" fill="#0F766E" fill-opacity="0.16" stroke="#0F766E" stroke-width="2.4" stroke-linejoin="round"/>
@@ -80,227 +65,125 @@
                 </span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-slate-600">
-                <a href="#visione" class="hover:text-[#0F766E] transition-colors">Metodo & Longevity</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
                 <a href="#funzionalita" class="hover:text-[#0F766E] transition-colors">Workspace</a>
                 <a href="#preview" class="hover:text-[#0F766E] transition-colors">Anteprima Clinica</a>
             </nav>
 
-            <a href="#accesso" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#0D645D] rounded-full shadow-sm transition-all">
+            <a href="#accesso" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#0D645D] rounded-xl shadow-sm transition-all">
                 Richiedi Accesso
             </a>
         </div>
     </header>
 
-    <!-- Hero Split-Screen -->
-    <section class="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-16 pb-16 md:pt-20 md:pb-20">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-[#0F766E] text-xs font-semibold tracking-wide uppercase mb-6">
+                <span class="w-2 h-2 rounded-full bg-[#0F766E] animate-pulse"></span>
+                Assistente Medico per la Nutrizione Clinica e la Longevity
+            </div>
 
-                <!-- Colonna Testo -->
-                <div class="lg:col-span-6 space-y-7">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-teal-50/90 border border-teal-200/80 text-[#0F766E] text-xs font-semibold tracking-wider uppercase">
-                        <span class="w-2 h-2 rounded-full bg-[#0F766E] animate-pulse"></span>
-                        Nutrizione Clinica & Medicina della Longevità
-                    </div>
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#29323D] tracking-tight leading-[1.12] mb-6">
+                La precisione clinica al servizio della <span class="text-[#0F766E]">nutrizione e della longevità</span>
+            </h1>
 
-                    <h1 class="font-display text-4xl sm:text-5xl xl:text-[3.5rem] font-bold text-[#29323D] tracking-tight leading-[1.08]">
-                        La precisione clinica che guida la <span class="text-[#0F766E]">longevità</span>
-                    </h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10">
+                Un workspace clinico elegante e intuitivo progettato per medici e biologi nutrizionisti: cartella paziente, lettura integrata dei biomarcatori e supporto decisionale assistito sempre sotto la tua supervisione.
+            </p>
 
-                    <p class="text-lg text-slate-600 leading-relaxed max-w-xl">
-                        Un workspace clinico contemporaneo per medici e biologi nutrizionisti: organizza l'anamnesi, interpreta i biomarcatori nel tempo e costruisci protocolli nutrizionali sartoriali con piena autonomia decisionale.
-                    </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <a href="#accesso" class="w-full sm:w-auto px-7 py-3.5 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#0D645D] rounded-xl shadow-md shadow-teal-900/10 transition-all">
+                    Entra nella Beta Privata
+                </a>
+                <a href="#preview" class="w-full sm:w-auto px-7 py-3.5 text-base font-semibold text-[#29323D] bg-white hover:bg-slate-50 border border-slate-200 rounded-xl transition-all">
+                    Esplora il Workspace
+                </a>
+            </div>
 
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                        <a href="#accesso" class="inline-flex items-center justify-center px-7 py-4 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#0D645D] rounded-full shadow-lg shadow-teal-900/15 transition-all">
-                            Entra nella Beta Privata
-                        </a>
-                        <a href="#preview" class="inline-flex items-center justify-center px-7 py-4 text-base font-semibold text-[#29323D] bg-white hover:bg-slate-50 border border-slate-200/90 rounded-full transition-all">
-                            Esplora il Workspace
-                        </a>
-                    </div>
-
-                    <div class="pt-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-medium text-slate-500">
-                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span> Supervisione clinica 100% umana</span>
-                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span> Biomarcatori metabolici & longevity</span>
-                    </div>
+            <!-- Immagine ampia quasi a tutta larghezza -->
+            <div class="max-w-6xl mx-auto">
+                <div class="rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg shadow-slate-200/50 bg-white">
+                    <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3.jpeg"
+                         alt="Studio Clinia Nutrition luminoso con scrivania in rovere e dashboard clinica"
+                         class="w-full h-[260px] sm:h-[400px] md:h-[480px] object-cover object-center">
                 </div>
-
-                <!-- Colonna Immagine Hero HD -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-900/10 border border-white/80 aspect-[4/3] bg-slate-100">
-                        <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3.jpeg"
-                             alt="Studio contemporaneo di nutrizione clinica e longevità Clinia Nutrition"
-                             class="w-full h-full object-cover object-center">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#29323D]/35 via-transparent to-transparent"></div>
-                    </div>
-
-                    <!-- Floating Card 1: Indice Longevity -->
-                    <div class="glass-pill absolute -bottom-6 left-4 sm:left-6 right-4 sm:right-auto sm:w-80 p-4 rounded-2xl border border-white shadow-xl shadow-slate-900/10">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">Indice Longevity Clinico</span>
-                            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">+14% in 8 sett.</span>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="font-display text-3xl font-extrabold text-[#29323D]">84</span>
-                            <span class="text-xs text-slate-500">/ 100 • Equilibrio metabolico ottimale</span>
-                        </div>
-                        <div class="w-full bg-slate-200/80 h-1.5 rounded-full mt-3 overflow-hidden">
-                            <div class="bg-[#0F766E] h-full rounded-full" style="width: 84%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Floating Card 2: Biomarcatori Live -->
-                    <div class="hidden sm:flex glass-pill absolute top-6 -right-4 items-center gap-3 px-4 py-3 rounded-2xl border border-white shadow-lg shadow-slate-900/10">
-                        <div class="w-9 h-9 rounded-xl bg-teal-50 text-[#0F766E] flex items-center justify-center font-bold text-xs">
-                            hs-PCR
-                        </div>
-                        <div>
-                            <p class="text-xs font-bold text-[#29323D]">0.7 mg/L</p>
-                            <p class="text-[11px] text-slate-500">Infiammazione in target</p>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
-    <!-- Sezione Editoriale Doppia Immagine -->
-    <section id="visione" class="py-24 bg-white border-y border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-6 space-y-24">
-
-            <!-- Blocco 1: Nutrizione di Precisione -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
-                <div class="lg:col-span-7 relative">
-                    <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-slate-900/5 aspect-[16/10] bg-slate-100">
-                        <img src="Gemini_Generated_Image_aeyfd3aeyfd3aeyf.jpeg"
-                             alt="Nutrizione clinica mediterranea per la longevità e l'equilibrio metabolico"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <div class="glass-pill hidden sm:flex items-center gap-4 absolute bottom-5 left-5 px-5 py-3.5 rounded-2xl border border-white shadow-lg">
-                        <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Profilo Glicemico</p>
-                            <p class="font-display font-bold text-sm text-[#29323D]">HOMA-IR 1.5 • Carico modulato</p>
-                        </div>
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 space-y-5">
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Nutrizione di Precisione</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#29323D] leading-tight">
-                        Dai biomarcatori ematici al piatto quotidiano
-                    </h2>
-                    <p class="text-slate-600 leading-relaxed">
-                        Traduci esami di laboratorio, composizione corporea e obiettivi preventivi in strategie nutrizionali chiare, sostenibili e misurabili nel tempo.
-                    </p>
-                    <ul class="space-y-3 pt-2 text-sm text-slate-700">
-                        <li class="flex items-start gap-3">
-                            <span class="mt-1 w-5 h-5 rounded-full bg-teal-50 text-[#0F766E] flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                            <span>Correlazione immediata tra assetto metabolico, profilo lipidico e fabbisogni nutrizionali.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="mt-1 w-5 h-5 rounded-full bg-teal-50 text-[#0F766E] flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-                            <span>Monitoraggio longitudinale delle variazioni tra una visita di follow-up e la successiva.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Blocco 2: Lo Specialista al Centro -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
-                <div class="lg:col-span-5 order-2 lg:order-1 space-y-5">
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Metodo Clinico</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#29323D] leading-tight">
-                        Meno burocrazia, più tempo per il paziente
-                    </h2>
-                    <p class="text-slate-600 leading-relaxed">
-                        Clinia Nutrition nasce per alleggerire la stesura dei piani e la sintesi anamnestica, offrendo un ambiente ordinato che valorizza l'autorevolezza del professionista.
-                    </p>
-                    <div class="grid grid-cols-2 gap-4 pt-2">
-                        <div class="p-4 rounded-2xl bg-[#FBFBF9] border border-slate-200/80">
-                            <p class="font-display text-2xl font-bold text-[#0F766E]">-45%</p>
-                            <p class="text-xs text-slate-600 mt-1">Tempo dedicato alla compilazione dei protocolli</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-[#FBFBF9] border border-slate-200/80">
-                            <p class="font-display text-2xl font-bold text-[#29323D]">360°</p>
-                            <p class="text-xs text-slate-600 mt-1">Visione integrata di anamnesi, esami e aderenza</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7 order-1 lg:order-2 relative">
-                    <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-slate-900/5 aspect-[4/3] bg-slate-100">
-                        <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3 (1).jpeg"
-                             alt="Specialista della nutrizione e medicina della longevità nel suo studio"
-                             class="w-full h-full object-cover object-top">
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Pilastri del Workspace -->
-    <section id="funzionalita" class="py-24">
-        <div class="max-w-7xl mx-auto px-6 reveal">
+    <!-- Pilastri / Funzionalità -->
+    <section id="funzionalita" class="py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-6">
             <div class="max-w-2xl mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Architettura Clinica</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Metodo & Tecnologia</span>
                 <h2 class="font-display text-3xl md:text-4xl font-bold text-[#29323D] mt-2 mb-4">
-                    Tre strumenti essenziali in un unico ambiente
+                    Pensato per accompagnare il ragionamento clinico
                 </h2>
                 <p class="text-slate-600 text-base leading-relaxed">
-                    Ogni modulo è progettato per accompagnare il flusso reale della visita ambulatoriale, dalla prima raccolta dati al follow-up a lungo termine.
+                    Clinia Nutrition riduce il carico amministrativo e organizza i dati complessi del paziente in un flusso chiaro, lasciando al professionista il pieno controllo diagnostico e terapeutico.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                <div class="p-8 rounded-3xl bg-white border border-slate-200/80 hover:border-teal-300 shadow-sm transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-[#0F766E] flex items-center justify-center mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <div class="p-6 rounded-2xl bg-[#FBFBF9] border border-slate-200/80 hover:border-teal-300 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-teal-50 text-[#0F766E] flex items-center justify-center mb-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
                     </div>
-                    <h3 class="font-display font-bold text-xl text-[#29323D] mb-3">Cartella Clinica Integrata</h3>
+                    <h3 class="font-display font-bold text-lg text-[#29323D] mb-2">Cartella Clinica Integrata</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Anamnesi patologica, abitudini alimentari, composizione corporea e diario delle visite raccolti in un unico profilo strutturato e subito consultabile.
+                        Anamnesi patologica, abitudini alimentari, composizione corporea e storico delle visite raccolti in un unico profilo ordinato.
                     </p>
                 </div>
 
-                <div class="p-8 rounded-3xl bg-white border border-slate-200/80 hover:border-teal-300 shadow-sm transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-[#0F766E] flex items-center justify-center mb-6">
+                <div class="p-6 rounded-2xl bg-[#FBFBF9] border border-slate-200/80 hover:border-teal-300 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-teal-50 text-[#0F766E] flex items-center justify-center mb-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
                         </svg>
                     </div>
-                    <h3 class="font-display font-bold text-xl text-[#29323D] mb-3">Biomarcatori & Longevity</h3>
+                    <h3 class="font-display font-bold text-lg text-[#29323D] mb-2">Biomarcatori & Longevity</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Monitoraggio longitudinale di assetto glicemico, profilo lipidico, infiammazione sistemica e indicatori chiave della salute metabolica.
+                        Monitoraggio longitudinale di assetto glicemico, profilo lipidico, infiammazione sistemica e indicatori di salute metabolica.
                     </p>
                 </div>
 
-                <div class="p-8 rounded-3xl bg-white border border-slate-200/80 hover:border-teal-300 shadow-sm transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-[#0F766E] flex items-center justify-center mb-6">
+                <div class="p-6 rounded-2xl bg-[#FBFBF9] border border-slate-200/80 hover:border-teal-300 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-teal-50 text-[#0F766E] flex items-center justify-center mb-4">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
                         </svg>
                     </div>
-                    <h3 class="font-display font-bold text-xl text-[#29323D] mb-3">Protocolli Sartoriali</h3>
+                    <h3 class="font-display font-bold text-lg text-[#29323D] mb-2">Protocolli Sartoriali</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Bozze strutturate di piani nutrizionali clinici e preventivi personalizzabili nei fabbisogni, nei timing e nelle preferenze del singolo paziente.
+                        Bozze strutturate di piani nutrizionali clinici e preventivi personalizzabili nei fabbisogni, nei timing e nelle preferenze del paziente.
                     </p>
+                </div>
+            </div>
+
+            <!-- Immagini ampie affiancate senza scritte sopra -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm bg-[#FBFBF9]">
+                    <img src="Gemini_Generated_Image_aeyfd3aeyfd3aeyf.jpeg"
+                         alt="Nutrizione clinica e longevità: salmone, avocado, melagrana e olio extravergine"
+                         class="w-full h-[250px] sm:h-[320px] object-cover object-center">
+                </div>
+                <div class="rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm bg-[#FBFBF9]">
+                    <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3 (1).jpeg"
+                         alt="Specialista della nutrizione in studio luminoso"
+                         class="w-full h-[250px] sm:h-[320px] object-cover object-top">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Anteprima Interattiva Workspace -->
-    <section id="preview" class="py-24 bg-white border-t border-slate-200/70">
-        <div class="max-w-5xl mx-auto px-6 reveal">
+    <section id="preview" class="py-20">
+        <div class="max-w-5xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Anteprima Ambiente</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Anteprima Ambiente</span>
                 <h2 class="font-display text-3xl md:text-4xl font-bold text-[#29323D] mt-2 mb-3">
                     Uno sguardo dentro Clinia Nutrition
                 </h2>
@@ -310,74 +193,74 @@
             </div>
 
             <!-- Tab Buttons -->
-            <div class="flex flex-wrap justify-center gap-3 mb-8" role="tablist">
-                <button onclick="switchTab('panoramica')" id="btn-panoramica" class="tab-active px-6 py-2.5 rounded-full text-sm font-semibold transition-all">
+            <div class="flex flex-wrap justify-center gap-2.5 mb-8" role="tablist">
+                <button onclick="switchTab('panoramica')" id="btn-panoramica" class="tab-active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all">
                     Panoramica Clinica
                 </button>
-                <button onclick="switchTab('biomarcatori')" id="btn-biomarcatori" class="tab-inactive px-6 py-2.5 rounded-full text-sm font-semibold transition-all">
+                <button onclick="switchTab('biomarcatori')" id="btn-biomarcatori" class="tab-inactive px-5 py-2.5 rounded-xl text-sm font-semibold transition-all">
                     Biomarcatori & Longevità
                 </button>
-                <button onclick="switchTab('protocollo')" id="btn-protocollo" class="tab-inactive px-6 py-2.5 rounded-full text-sm font-semibold transition-all">
+                <button onclick="switchTab('protocollo')" id="btn-protocollo" class="tab-inactive px-5 py-2.5 rounded-xl text-sm font-semibold transition-all">
                     Protocollo Nutrizionale
                 </button>
             </div>
 
             <!-- Workspace Mockup Container -->
-            <div class="bg-[#FBFBF9] rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 overflow-hidden">
-                <div class="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-200/50 overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-5 py-3 flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded-full bg-slate-300"></span>
                         <span class="w-3 h-3 rounded-full bg-slate-300"></span>
                         <span class="w-3 h-3 rounded-full bg-slate-300"></span>
                         <span class="ml-3 text-xs font-medium text-slate-500">workspace.clinianutrition • Paziente Demo: E. R. (44 anni)</span>
                     </div>
-                    <span class="text-xs font-semibold text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full border border-teal-100">
+                    <span class="text-xs font-semibold text-[#0F766E] bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-100">
                         Supervisione Clinica Attiva
                     </span>
                 </div>
 
                 <!-- Tab 1: Panoramica -->
-                <div id="tab-panoramica" class="p-6 md:p-9">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
-                        <div class="p-5 rounded-2xl bg-white border border-slate-200/80">
+                <div id="tab-panoramica" class="p-6 md:p-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="p-4 rounded-xl bg-[#FBFBF9] border border-slate-200/80">
                             <p class="text-xs font-medium text-slate-500">Focus Percorso</p>
                             <p class="font-display font-bold text-lg text-[#29323D] mt-1">Equilibrio Metabolico</p>
                             <p class="text-xs text-[#0F766E] mt-1">Follow-up: Settimana 8</p>
                         </div>
-                        <div class="p-5 rounded-2xl bg-white border border-slate-200/80">
+                        <div class="p-4 rounded-xl bg-[#FBFBF9] border border-slate-200/80">
                             <p class="text-xs font-medium text-slate-500">Aderenza Nutrizionale</p>
                             <p class="font-display font-bold text-lg text-[#29323D] mt-1">88%</p>
                             <p class="text-xs text-emerald-700 mt-1">+12% rispetto alla visita iniziale</p>
                         </div>
-                        <div class="p-5 rounded-2xl bg-white border border-slate-200/80">
+                        <div class="p-4 rounded-xl bg-[#FBFBF9] border border-slate-200/80">
                             <p class="text-xs font-medium text-slate-500">Indice Longevity Clinico</p>
-                            <p class="font-display font-bold text-lg text-[#0F766E] mt-1">84 / 100</p>
+                            <p class="font-display font-bold text-lg text-[#0F766E] mt-1">81 / 100</p>
                             <p class="text-xs text-slate-500 mt-1">Trend in miglioramento</p>
                         </div>
                     </div>
-                    <div class="p-5 rounded-2xl bg-teal-50/70 border border-teal-100 text-sm text-slate-700 leading-relaxed">
+                    <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-100 text-sm text-slate-700 leading-relaxed">
                         <strong class="text-[#0F766E]">Nota dell'Assistente Clinico:</strong> Riduzione progressiva dell'insulino-resistenza a digiuno e miglioramento della qualità del sonno riferita. Si suggerisce di consolidare l'apporto proteico al mattino e rivalutare il profilo lipidico al prossimo controllo.
                     </div>
                 </div>
 
                 <!-- Tab 2: Biomarcatori -->
-                <div id="tab-biomarcatori" class="p-6 md:p-9 hidden">
+                <div id="tab-biomarcatori" class="p-6 md:p-8 hidden">
                     <div class="space-y-4">
-                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200/80">
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-[#FBFBF9] border border-slate-200/80">
                             <div>
                                 <p class="font-semibold text-sm text-[#29323D]">Glicemia a digiuno & HOMA-IR</p>
-                                <p class="text-xs text-slate-500">Valore attuale: 89 mg/dL • HOMA-IR: 1.5</p>
+                                <p class="text-xs text-slate-500">Valore attuale: 89 mg/dL • HOMA-IR: 1.6</p>
                             </div>
                             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Ottimale</span>
                         </div>
-                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200/80">
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-[#FBFBF9] border border-slate-200/80">
                             <div>
                                 <p class="font-semibold text-sm text-[#29323D]">hs-PCR (Proteina C-Reattiva ad alta sensibilità)</p>
-                                <p class="text-xs text-slate-500">Valore attuale: 0.7 mg/L (in calo da 2.1 mg/L)</p>
+                                <p class="text-xs text-slate-500">Valore attuale: 0.8 mg/L (in calo da 2.1 mg/L)</p>
                             </div>
                             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-[#0F766E] border border-teal-200">In target</span>
                         </div>
-                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200/80">
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-[#FBFBF9] border border-slate-200/80">
                             <div>
                                 <p class="font-semibold text-sm text-[#29323D]">Vitamina D (25-OH)</p>
                                 <p class="text-xs text-slate-500">Valore attuale: 36 ng/mL</p>
@@ -388,18 +271,18 @@
                 </div>
 
                 <!-- Tab 3: Protocollo -->
-                <div id="tab-protocollo" class="p-6 md:p-9 hidden">
+                <div id="tab-protocollo" class="p-6 md:p-8 hidden">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div class="p-6 rounded-2xl bg-white border border-slate-200/80">
-                            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#0F766E] mb-3">Obiettivi Nutrizionali</h4>
-                            <ul class="space-y-2.5 text-sm text-slate-700">
+                        <div class="p-5 rounded-xl bg-[#FBFBF9] border border-slate-200/80">
+                            <h4 class="font-display font-bold text-sm uppercase tracking-wide text-[#0F766E] mb-3">Obiettivi Nutrizionali</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
                                 <li>• Finestra alimentare regolare (12–13 ore di riposo digestivo notturno)</li>
                                 <li>• Apporto proteico mirato al mantenimento della massa magra</li>
                                 <li>• Carico glicemico modulato con prevalenza di fibra prebiotica</li>
                             </ul>
                         </div>
-                        <div class="p-6 rounded-2xl bg-white border border-slate-200/80">
-                            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#29323D] mb-3">Validazione Professionista</h4>
+                        <div class="p-5 rounded-xl bg-[#FBFBF9] border border-slate-200/80">
+                            <h4 class="font-display font-bold text-sm uppercase tracking-wide text-[#29323D] mb-3">Validazione Professionista</h4>
                             <p class="text-sm text-slate-600 leading-relaxed mb-3">
                                 Ogni proposta elaborata dal sistema è modificabile voce per voce dal medico o nutrizionista prima dell'esportazione in PDF clinico.
                             </p>
@@ -412,7 +295,7 @@
     </section>
 
     <!-- Nota Clinica -->
-    <section class="py-16 bg-[#FBFBF9] border-t border-slate-200/70">
+    <section class="py-16 bg-white border-t border-slate-200/70">
         <div class="max-w-4xl mx-auto px-6 text-center">
             <h2 class="font-display text-2xl md:text-3xl font-bold text-[#29323D] mb-4">
                 Sviluppato per il rispetto della pratica clinica
@@ -424,18 +307,18 @@
     </section>
 
     <!-- CTA / Modulo Richiesta Accesso -->
-    <section id="accesso" class="py-24 bg-white border-t border-slate-200/70">
-        <div class="max-w-xl mx-auto px-6 reveal">
-            <div class="bg-[#FBFBF9] p-8 md:p-11 rounded-[2rem] border border-slate-200 shadow-sm">
+    <section id="accesso" class="py-20">
+        <div class="max-w-xl mx-auto px-6">
+            <div class="bg-white p-8 md:p-10 rounded-3xl border border-slate-200 shadow-sm">
                 <div class="text-center mb-8">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-[#0F766E] text-xs font-semibold mb-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-[#0F766E] text-xs font-semibold mb-3">
                         Early Access • 2026
                     </span>
                     <h2 class="font-display text-2xl md:text-3xl font-bold text-[#29323D] mb-2">
                         Richiedi l'accesso anticipato
                     </h2>
                     <p class="text-sm text-slate-600">
-                        Compila il modulo per ricevere l'invito alla beta privata di Clinia Nutrition.
+                        Lascia i tuoi riferimenti per richiedere l'accesso alla beta privata di Clinia Nutrition.
                     </p>
                 </div>
 
@@ -448,12 +331,12 @@
                     <div>
                         <label for="nome" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Nome e Cognome</label>
                         <input type="text" id="nome" name="nome" required placeholder="Dott.ssa / Dott. Nome Cognome"
-                               class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-200 focus:outline-none focus:border-[#0F766E] text-sm">
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0F766E] text-sm">
                     </div>
 
                     <div>
                         <label for="ruolo" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Profilo Professionale</label>
-                        <select id="ruolo" name="ruolo" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-200 focus:outline-none focus:border-[#0F766E] text-sm">
+                        <select id="ruolo" name="ruolo" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0F766E] text-sm bg-white">
                             <option value="Medico Chirurgo">Medico Chirurgo</option>
                             <option value="Biologo Nutrizionista">Biologo Nutrizionista</option>
                             <option value="Dietista">Dietista</option>
@@ -465,34 +348,25 @@
                     <div>
                         <label for="email" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Email Professionale</label>
                         <input type="email" id="email" name="email" required placeholder="nome@studio.it"
-                               class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-200 focus:outline-none focus:border-[#0F766E] text-sm">
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0F766E] text-sm">
                     </div>
 
-                    <button type="submit" id="submit-btn" class="w-full py-4 px-6 bg-[#0F766E] hover:bg-[#0D645D] text-white font-semibold rounded-full shadow-md shadow-teal-900/10 transition-all text-sm mt-2">
+                    <button type="submit" id="submit-btn" class="w-full py-3.5 px-6 bg-[#0F766E] hover:bg-[#0D645D] text-white font-semibold rounded-xl shadow-sm transition-all text-sm">
                         Invia Richiesta
                     </button>
 
-                    <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm text-center font-medium"></div>
+                    <div id="form-feedback" class="hidden rounded-xl p-4 text-sm text-center font-medium"></div>
                 </form>
-
-                <div class="mt-6 pt-6 border-t border-slate-200/70 text-center">
-                    <p class="text-xs text-slate-500">
-                        Contatto diretto: <a href="mailto:clinia.nutrition@gmail.com" class="text-[#0F766E] font-semibold hover:underline">clinia.nutrition@gmail.com</a>
-                    </p>
-                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-200/80 bg-[#FBFBF9] py-8">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+    <footer class="border-t border-slate-200/80 bg-white py-8">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
             <div class="flex items-center gap-2">
                 <span class="font-display font-bold text-[#29323D]">Clinia <span class="text-[#0F766E]">Nutrition</span></span>
                 <span>• © 2026 Tutti i diritti riservati</span>
-            </div>
-            <div>
-                <a href="mailto:clinia.nutrition@gmail.com" class="text-[#0F766E] font-medium hover:underline">clinia.nutrition@gmail.com</a>
             </div>
         </div>
     </footer>
@@ -515,16 +389,6 @@
             });
         }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
         async function submitBetaForm(event) {
             event.preventDefault();
             const form = document.getElementById('beta-form');
@@ -536,7 +400,8 @@
             feedback.classList.add('hidden');
 
             const formData = new FormData(form);
-            const json = JSON.stringify(Object.fromEntries(formData));
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
 
             try {
                 const response = await fetch('https://api.web3forms.com/submit', {
@@ -561,7 +426,7 @@
             } catch (error) {
                 feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
                 feedback.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
-                feedback.textContent = 'Impossibile inviare il modulo al momento. Scrivi pure a clinia.nutrition@gmail.com.';
+                feedback.textContent = 'Impossibile inviare il modulo al momento. Riprova tra qualche istante.';
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Invia Richiesta';
@@ -569,8 +434,7 @@
         }
     </script>
 
-    <!-- Sostituisci con il tuo script GoatCounter se hai un sottodominio diverso -->
-    <script data-goatcounter="https://clinianutrition.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-   
+    <script data-goatcounter="https://clinianutrition.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
