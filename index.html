@@ -35,9 +35,17 @@
         }
     </script>
     <style>
-        .parallax-img {
-            transform: translate3d(0, 0, 0) scale(1.12);
-            will-change: transform;
+        .scrolly-layer {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            will-change: opacity, transform;
+            transform: scale(1.04);
+        }
+        .scrolly-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
     </style>
 </head>
@@ -59,8 +67,9 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#percorso" class="hover:text-[#0F766E] transition-colors">Percorso</a>
+                <a href="#workspace-demo" class="hover:text-[#0F766E] transition-colors">Workspace</a>
                 <a href="#funzionalita" class="hover:text-[#0F766E] transition-colors">Funzionalità</a>
-                <a href="#come-funziona" class="hover:text-[#0F766E] transition-colors">Come Funziona</a>
                 <a href="#sicurezza" class="hover:text-[#0F766E] transition-colors">Sicurezza &amp; GDPR</a>
                 <a href="#accesso-beta" class="hover:text-[#0F766E] transition-colors">Accesso Beta</a>
             </nav>
@@ -78,67 +87,191 @@
         </div>
 
         <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3">
+            <a href="#percorso" class="block py-2 text-sm font-medium text-slate-700 hover:text-[#0F766E]">Percorso</a>
+            <a href="#workspace-demo" class="block py-2 text-sm font-medium text-slate-700 hover:text-[#0F766E]">Workspace</a>
             <a href="#funzionalita" class="block py-2 text-sm font-medium text-slate-700 hover:text-[#0F766E]">Funzionalità</a>
-            <a href="#come-funziona" class="block py-2 text-sm font-medium text-slate-700 hover:text-[#0F766E]">Come Funziona</a>
             <a href="#sicurezza" class="block py-2 text-sm font-medium text-slate-700 hover:text-[#0F766E]">Sicurezza &amp; GDPR</a>
             <a href="#accesso-beta" class="block py-2 text-sm font-semibold text-[#0F766E]">Richiedi Accesso Beta →</a>
         </div>
     </header>
 
-    <!-- ==================== 2. HERO SECTION & INTERACTIVE WORKSPACE ==================== -->
-    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-x-clip">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-14 pb-16 lg:pt-24 lg:pb-20 overflow-x-clip">
         <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-teal-50/80 via-[#FBFBF9] to-[#FBFBF9]"></div>
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0FDFA] border border-teal-200/80 text-[#0F766E] text-xs sm:text-sm font-semibold mb-6 shadow-2xs">
-                    <span class="w-2 h-2 rounded-full bg-[#0F766E] animate-pulse"></span>
-                    Assistente Medico per Nutrizione Clinica e Longevity
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0FDFA] border border-teal-200/80 text-[#0F766E] text-xs sm:text-sm font-semibold mb-6 shadow-2xs">
+                <span class="w-2 h-2 rounded-full bg-[#0F766E] animate-pulse"></span>
+                Assistente Medico per Nutrizione Clinica e Longevity
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#29323D] tracking-tight leading-[1.15] mb-6">
+                La precisione clinica al servizio della <span class="text-[#0F766E]">nutrizione e della longevità.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-9 max-w-2xl mx-auto">
+                Clinia Nutrition affianca medici, biologi nutrizionisti e dietisti nella sintesi dei biomarcatori, nella stesura di protocolli evidence-based e nel monitoraggio longitudinale del paziente sempre sotto la totale supervisione clinica del professionista.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#accesso-beta" class="w-full sm:w-auto px-7 py-3.5 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-xl shadow-md shadow-teal-900/10 transition-all duration-200 flex items-center justify-center gap-2">
+                    <span>Richiedi Accesso alla Beta</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </a>
+                <a href="#workspace-demo" class="w-full sm:w-auto px-7 py-3.5 text-base font-semibold text-[#29323D] bg-white hover:bg-slate-50 border border-slate-200 rounded-xl shadow-2xs transition-all duration-200 flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-[#0F766E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Esplora il Workspace</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SCROLLYTELLING CONTINUO A 5 IMMAGINI (SENZA STOP) ==================== -->
+    <section id="percorso" class="relative bg-[#141b22] text-white overflow-x-clip">
+        <!-- Sfondo STICKY unico: le 5 immagini sfumano continuamente senza stop -->
+        <div class="sticky top-0 h-screen w-full overflow-hidden z-0 pointer-events-none">
+            <!-- Immagine 1 -->
+            <div class="scrolly-layer bg-gradient-to-br from-[#0F3D3A] via-[#1B2B34] to-[#0D1419]" data-layer="0" style="opacity: 1;">
+                <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3.jpeg"
+                     alt="Studio Clinia Nutrition luminoso con scrivania in rovere e dashboard clinica"
+                     class="object-center">
+            </div>
+            <!-- Immagine 2 -->
+            <div class="scrolly-layer bg-gradient-to-br from-[#1B3A4B] via-[#1F2D3A] to-[#0E1720]" data-layer="1">
+                <img src="Gemini_Generated_Image_aeyfd3aeyfd3aeyf.jpeg"
+                     alt="Nutrizione clinica e longevità su tavolo in travertino"
+                     class="object-center">
+            </div>
+            <!-- Immagine 3 -->
+            <div class="scrolly-layer bg-gradient-to-br from-[#134E4A] via-[#1D3537] to-[#0F1B1D]" data-layer="2">
+                <img src="morning-wellness.jpg"
+                     alt="Routine mattutina di idratazione, frutti di bosco e tisana su tavolo in rovere"
+                     class="object-center">
+            </div>
+            <!-- Immagine 4 -->
+            <div class="scrolly-layer bg-gradient-to-br from-[#243442] via-[#192630] to-[#0E141B]" data-layer="3">
+                <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3 (1).jpeg"
+                     alt="Specialista della nutrizione e longevità in studio"
+                     class="object-top">
+            </div>
+            <!-- Immagine 5 -->
+            <div class="scrolly-layer bg-gradient-to-br from-[#0F766E] via-[#1B3B3A] to-[#0F171E]" data-layer="4">
+                <img src="longevity-walk.jpg"
+                     alt="Movimento all'aria aperta e longevità nella luce del mattino"
+                     class="object-center">
+            </div>
+
+            <!-- Velo leggero per garantire leggibilità del testo senza nascondere le immagini -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0f161d]/45 via-[#0f161d]/30 to-[#0f161d]/55"></div>
+
+            <!-- Barra di progresso superiore -->
+            <div class="absolute top-20 left-0 right-0 h-[3px] bg-white/15">
+                <div id="scrollyProgressBar" class="h-full bg-teal-400 w-0"></div>
+            </div>
+
+            <!-- Indicatore discreto in basso a destra -->
+            <div class="absolute bottom-6 right-6 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wider text-white/90">
+                <span id="scrollyCounter">01 / 05</span>
+            </div>
+        </div>
+
+        <!-- 5 Blocchi di testo che scorrono fluidamente SOPRA lo sfondo sticky -->
+        <div class="relative z-10 -mt-[100vh] max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
+            <!-- Step 1 -->
+            <div class="min-h-[95vh] flex items-center justify-start">
+                <div class="max-w-xl py-16">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#0F766E]/80 text-white text-xs font-semibold uppercase tracking-wider mb-4">
+                        01 • Workspace Ambulatoriale
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md mb-4">
+                        Un ambiente clinico pensato per chiarezza e rigore
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-100/95 leading-relaxed drop-shadow">
+                        Esami ematochimici, composizione corporea e protocolli terapeutici organizzati in un'unica vista pulita e immediata.
+                    </p>
                 </div>
+            </div>
 
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#29323D] tracking-tight leading-[1.15] mb-6">
-                    La precisione clinica al servizio della <span class="text-[#0F766E]">nutrizione e della longevità.</span>
-                </h1>
+            <!-- Step 2 -->
+            <div class="min-h-[95vh] flex items-center justify-end">
+                <div class="max-w-xl py-16 text-left sm:text-right">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#0F766E]/80 text-white text-xs font-semibold uppercase tracking-wider mb-4">
+                        02 • Nutrizione &amp; Longevità
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md mb-4">
+                        Dalle analisi metaboliche alle scelte quotidiane
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-100/95 leading-relaxed drop-shadow">
+                        Trasforma i biomarcatori del paziente in indicazioni nutrizionali concrete, equilibrate e sostenibili nel tempo.
+                    </p>
+                </div>
+            </div>
 
-                <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-9 max-w-2xl mx-auto">
-                    Clinia Nutrition affianca medici, biologi nutrizionisti e dietisti nella sintesi dei biomarcatori, nella stesura di protocolli evidence-based e nel monitoraggio longitudinale del paziente sempre sotto la totale supervisione clinica del professionista.
+            <!-- Step 3 -->
+            <div class="min-h-[95vh] flex items-center justify-start">
+                <div class="max-w-xl py-16">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#0F766E]/80 text-white text-xs font-semibold uppercase tracking-wider mb-4">
+                        03 • Chrononutrition &amp; Prevenzione
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md mb-4">
+                        Abitudini misurabili, aderenza duratura
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-100/95 leading-relaxed drop-shadow">
+                        Protocolli calibrati sui ritmi circadiani, sul carico glicemico e sulle reali esigenze fisiologiche di ogni paziente.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="min-h-[95vh] flex items-center justify-end">
+                <div class="max-w-xl py-16 text-left sm:text-right">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#0F766E]/80 text-white text-xs font-semibold uppercase tracking-wider mb-4">
+                        04 • Supervisione del Professionista
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md mb-4">
+                        Il ragionamento clinico resta sempre al centro
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-100/95 leading-relaxed drop-shadow">
+                        Ogni sintesi e proposta operativa nasce per supportare il medico o il biologo nutrizionista, mai per sostituirne la valutazione.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="min-h-[95vh] flex items-center justify-center">
+                <div class="max-w-2xl py-16 text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#0F766E]/80 text-white text-xs font-semibold uppercase tracking-wider mb-4">
+                        05 • Follow-up Longitudinale
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md mb-4">
+                        Vitalità e prevenzione accompagnate nel tempo
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-100/95 leading-relaxed drop-shadow">
+                        Monitora l'evoluzione clinica di visita in visita per consolidare i risultati metabolici e funzionali del paziente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE WORKSPACE PREVIEW ==================== -->
+    <section id="workspace-demo" class="py-20 bg-[#FBFBF9] border-t border-slate-200/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Anteprima Interattiva</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#29323D] mt-2 mb-3">
+                    Esplora il Clinia Workspace
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Passa da una scheda all'altra e prova la validazione del protocollo da parte del professionista.
                 </p>
-
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                    <a href="#accesso-beta" class="w-full sm:w-auto px-7 py-3.5 text-base font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-xl shadow-md shadow-teal-900/10 transition-all duration-200 flex items-center justify-center gap-2">
-                        <span>Richiedi Accesso alla Beta</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                        </svg>
-                    </a>
-                    <a href="#workspace-demo" class="w-full sm:w-auto px-7 py-3.5 text-base font-semibold text-[#29323D] bg-white hover:bg-slate-50 border border-slate-200 rounded-xl shadow-2xs transition-all duration-200 flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4 text-[#0F766E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                        </svg>
-                        <span>Esplora il Workspace</span>
-                    </a>
-                </div>
             </div>
 
-            <!-- Immagine 1: Colonna singola larga -->
-            <div class="max-w-6xl mx-auto mb-12">
-                <div class="parallax-frame relative rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg shadow-slate-900/5 bg-[#1a222b] h-[290px] sm:h-[430px] lg:h-[520px]">
-                    <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3.jpeg"
-                         alt="Studio Clinia Nutrition luminoso con scrivania in rovere e dashboard clinica"
-                         class="parallax-img w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/85 via-[#1a222b]/25 to-transparent flex items-end p-6 sm:p-10">
-                        <div class="max-w-xl text-white">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-teal-300">01 • Workspace Ambulatoriale</span>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">
-                                Un ambiente clinico pensato per chiarezza e rigore
-                            </h2>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Interactive Workspace Preview Card -->
-            <div id="workspace-demo" class="max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-900/5 overflow-hidden">
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-900/5 overflow-hidden">
                 <div class="bg-slate-50 border-b border-slate-200/80 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded-full bg-slate-300"></span>
@@ -160,7 +293,7 @@
                         </div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <h2 class="font-display font-bold text-lg text-[#29323D]">Paziente: Elena R. (44 anni)</h2>
+                                <h3 class="font-display font-bold text-lg text-[#29323D]">Paziente: Elena R. (44 anni)</h3>
                                 <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] border border-teal-200/70">
                                     Longevity &amp; Controllo Metabolico
                                 </span>
@@ -220,7 +353,7 @@
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                                 <div class="flex items-center gap-2">
                                     <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#0F766E] text-white text-xs font-bold">✦</span>
-                                    <h3 class="font-display font-bold text-sm sm:text-base text-[#29323D]">Sintesi Clinica Assistita • Revisione del Professionista</h3>
+                                    <h4 class="font-display font-bold text-sm sm:text-base text-[#29323D]">Sintesi Clinica Assistita • Revisione del Professionista</h4>
                                 </div>
                                 <button type="button" id="validateBtn" onclick="toggleValidation()" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#0F766E] border border-teal-300 hover:bg-teal-50 transition-all shadow-2xs self-start sm:self-auto">
                                     <span id="validateIcon">○</span>
@@ -281,8 +414,8 @@
         </div>
     </section>
 
-    <!-- ==================== 3. CORE PILLARS / FEATURES ==================== -->
-    <section id="funzionalita" class="py-20 bg-white border-t border-slate-100 overflow-x-clip">
+    <!-- ==================== 5. CORE PILLARS / FEATURES ==================== -->
+    <section id="funzionalita" class="py-20 bg-white border-t border-slate-100">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Funzionalità Cliniche</span>
@@ -294,7 +427,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="p-7 rounded-2xl bg-[#FBFBF9] border border-slate-200/80 hover:border-teal-300/80 transition-all duration-200">
                     <div class="w-12 h-12 rounded-xl bg-[#F0FDFA] border border-teal-200/70 text-[#0F766E] flex items-center justify-center mb-5">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -343,44 +476,11 @@
                     </p>
                 </div>
             </div>
-
-            <!-- Immagini 2 & 3: Colonna singola larga -->
-            <div class="space-y-10">
-                <!-- Immagine 2 -->
-                <div class="parallax-frame relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg bg-[#1a222b] h-[290px] sm:h-[430px] lg:h-[520px]">
-                    <img src="Gemini_Generated_Image_aeyfd3aeyfd3aeyf.jpeg"
-                         alt="Nutrizione clinica e longevità su tavolo in travertino"
-                         class="parallax-img w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/85 via-[#1a222b]/25 to-transparent flex items-end p-6 sm:p-10">
-                        <div class="max-w-xl text-white">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-teal-300">02 • Nutrizione &amp; Longevità</span>
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold mt-1">
-                                Dalle analisi metaboliche alle scelte quotidiane
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Immagine 3 -->
-                <div class="parallax-frame relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg bg-[#1a222b] h-[290px] sm:h-[430px] lg:h-[520px]">
-                    <img src="morning-wellness.jpg"
-                         alt="Routine mattutina di idratazione, frutti di bosco e tisana su tavolo in rovere"
-                         class="parallax-img w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/85 via-[#1a222b]/25 to-transparent flex items-end p-6 sm:p-10">
-                        <div class="max-w-xl text-white">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-teal-300">03 • Chrononutrition &amp; Prevenzione</span>
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold mt-1">
-                                Abitudini misurabili, aderenza duratura
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
-    <!-- ==================== 4. HOW IT WORKS (3 STEPS) ==================== -->
-    <section id="come-funziona" class="py-20 bg-[#FBFBF9] border-t border-slate-200/60 overflow-x-clip">
+    <!-- ==================== 6. HOW IT WORKS (3 STEPS) ==================== -->
+    <section id="come-funziona" class="py-20 bg-[#FBFBF9] border-t border-slate-200/60">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Flusso di Lavoro</span>
@@ -392,7 +492,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="relative bg-white p-7 rounded-2xl border border-slate-200/80 shadow-2xs">
                     <div class="w-10 h-10 rounded-full bg-[#0F766E] text-white font-display font-bold text-base flex items-center justify-center mb-5">
                         1
@@ -423,43 +523,10 @@
                     </p>
                 </div>
             </div>
-
-            <!-- Immagini 4 & 5: Colonna singola larga -->
-            <div class="space-y-10">
-                <!-- Immagine 4 -->
-                <div class="parallax-frame relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg bg-[#1a222b] h-[290px] sm:h-[430px] lg:h-[520px]">
-                    <img src="Gemini_Generated_Image_sqm3jxsqm3jxsqm3 (1).jpeg"
-                         alt="Specialista della nutrizione e longevità in studio"
-                         class="parallax-img w-full h-full object-cover object-top">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/85 via-[#1a222b]/25 to-transparent flex items-end p-6 sm:p-10">
-                        <div class="max-w-xl text-white">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-teal-300">04 • Supervisione del Professionista</span>
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold mt-1">
-                                Il ragionamento clinico resta sempre al centro
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Immagine 5 -->
-                <div class="parallax-frame relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg bg-[#1a222b] h-[290px] sm:h-[430px] lg:h-[520px]">
-                    <img src="longevity-walk.jpg"
-                         alt="Movimento all'aria aperta e longevità nella luce del mattino"
-                         class="parallax-img w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a222b]/85 via-[#1a222b]/25 to-transparent flex items-end p-6 sm:p-10">
-                        <div class="max-w-xl text-white">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-teal-300">05 • Follow-up Longitudinale</span>
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold mt-1">
-                                Vitalità e prevenzione accompagnate nel tempo
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
-    <!-- ==================== 5. SECURITY, PRIVACY & CLINICAL RIGOR ==================== -->
+    <!-- ==================== 7. SECURITY, PRIVACY & CLINICAL RIGOR ==================== -->
     <section id="sicurezza" class="py-20 bg-[#29323D] text-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -511,7 +578,7 @@
         </div>
     </section>
 
-    <!-- ==================== 6. EARLY ACCESS / BETA REGISTRATION ==================== -->
+    <!-- ==================== 8. EARLY ACCESS / BETA REGISTRATION ==================== -->
     <section id="accesso-beta" class="py-20 bg-[#FBFBF9]">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-2xl border border-slate-200/90 shadow-lg shadow-slate-900/5 p-6 sm:p-10">
@@ -611,7 +678,7 @@
         </div>
     </section>
 
-    <!-- ==================== 7. FOOTER ==================== -->
+    <!-- ==================== 9. FOOTER ==================== -->
     <footer class="bg-white border-t border-slate-200/80 py-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-100">
@@ -705,36 +772,55 @@
             }
         }
 
-        const parallaxFrames = document.querySelectorAll('.parallax-frame');
-        let parallaxTicking = false;
+        // Scrollytelling continuo: cross-fade fluido tra le 5 immagini senza stop
+        (function initSmoothScrollytelling() {
+            const section = document.getElementById('percorso');
+            const layers = Array.from(document.querySelectorAll('.scrolly-layer'));
+            const progressBar = document.getElementById('scrollyProgressBar');
+            const counter = document.getElementById('scrollyCounter');
+            if (!section || !layers.length) return;
 
-        function updateParallaxFrames() {
-            const vh = window.innerHeight || 800;
+            const maxIndex = layers.length - 1;
+            let currentProgress = 0;
+            let targetProgress = 0;
 
-            parallaxFrames.forEach(frame => {
-                const img = frame.querySelector('.parallax-img');
-                if (!img) return;
-
-                const rect = frame.getBoundingClientRect();
-                const totalTravel = vh + rect.height;
-                if (totalTravel <= 0) return;
-
-                const progress = Math.min(Math.max((vh - rect.top) / totalTravel, 0), 1);
-                const offsetY = (progress - 0.5) * -48;
-                img.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.12)`;
-            });
-
-            parallaxTicking = false;
-        }
-
-        window.addEventListener('scroll', () => {
-            if (!parallaxTicking) {
-                window.requestAnimationFrame(updateParallaxFrames);
-                parallaxTicking = true;
+            function readTarget() {
+                const rect = section.getBoundingClientRect();
+                const scrollable = Math.max(section.offsetHeight - window.innerHeight, 1);
+                const raw = -rect.top / scrollable;
+                targetProgress = Math.min(Math.max(raw, 0), 1);
             }
-        }, { passive: true });
-        window.addEventListener('resize', updateParallaxFrames, { passive: true });
-        updateParallaxFrames();
+
+            function render() {
+                // Interpolazione lineare morbida per eliminare ogni scatto
+                currentProgress += (targetProgress - currentProgress) * 0.1;
+
+                const scaled = currentProgress * maxIndex;
+                const activeIdx = Math.min(Math.max(Math.round(scaled), 0), maxIndex);
+
+                layers.forEach((layer, i) => {
+                    const dist = Math.abs(scaled - i);
+                    const opacity = Math.max(0, 1 - dist);
+                    const scale = 1.0 + Math.min(dist, 1) * 0.05;
+                    layer.style.opacity = opacity.toFixed(4);
+                    layer.style.transform = `scale(${scale.toFixed(4)})`;
+                });
+
+                if (progressBar) {
+                    progressBar.style.width = `${(currentProgress * 100).toFixed(2)}%`;
+                }
+                if (counter) {
+                    counter.textContent = `0${activeIdx + 1} / 0${layers.length}`;
+                }
+
+                window.requestAnimationFrame(render);
+            }
+
+            window.addEventListener('scroll', readTarget, { passive: true });
+            window.addEventListener('resize', readTarget, { passive: true });
+            readTarget();
+            render();
+        })();
 
         const betaForm = document.getElementById('betaForm');
         const betaConfirmation = document.getElementById('betaConfirmation');
